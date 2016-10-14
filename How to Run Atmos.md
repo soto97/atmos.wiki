@@ -1,4 +1,4 @@
-[Go back to 'README' for Atmos] (https://bitbucket.org/vpl/atmos)
+[Go back to 'README' for Atmos](https://bitbucket.org/vpl/atmos)
 
 If you want to run the 'Climate' portion of 'Atmos', do this:
 
