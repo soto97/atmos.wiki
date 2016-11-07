@@ -2,7 +2,7 @@
 
 ***If you want to run the 'Climate' portion of 'Atmos', do this:***
 
-Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: (1) input_clima.dat, where several parameters like the number of steps to run the model, the surface and the top pressure, surface temperature and surface albedo, solar constant and other switches are varied.  (2) mixing_ratios.dat, where the species mixing ratios are adjusted. Note that, You only need to change these files once before the start of the run. There are standard set of input files already included with the release. They are located in atmos/CLIMA/IO/TEMPLATES/ directory. The the three templates that are available currently (1) Archean Earth + Haze (2) Archean Earth + Haze + Sulfur species (3) Modern Earth template that reproduces modern Earth. We will soon add 'Early and Current Mars' templates too.
+Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: (1) input_clima.dat, where several parameters like the number of steps to run the model, the surface and the top pressure, surface temperature and surface albedo, solar constant and other switches are varied.  (2) mixing_ratios.dat, where the species mixingratios are adjusted. Note that, You only need to change these files once before the start of the run. There are standard set of input files already included with the release. They are located in atmos/CLIMA/IO/TEMPLATES/ location. The the three templates that are available currently (1) Archean Earth + Haze (2) Archean Earth + Haze + Sulfur species (3) Modern Earth template that reproduces modern Earth. We will soon add 'Early and Current Mars' templates too.
 
 For just testing the code, You can copy one of these template files (i.e, both input_clima.dat and mixing_ratios.dat, for each of the three types of the templates) to your input directory 'atmos/CLIMA/IO'. Then, after compiling and running and getting a feel for the code, you can change the 'input_clima.dat' and 'mixing_ratios.dat' according to your needs.
  
@@ -23,6 +23,40 @@ If for any reason the code is not compiling or running properly for your planeta
 
 
 ***If you want to run the 'Photochem' portion of the 'Atmos', do this:***
+
+Similar to running the Climate code, Photochem also needs to be compiled before doing runs but this has been conveniently accounted for in a mini script called 'temp.sh'. Photochem model allows the user to run a variety templates that incorporate input files for various atmospheric cases that are then used in order to run Photochem. Users can choose to run one of the following atmospheric cases:
+-	Archean+haze (models Archean Earth)
+-	High O2 (templates to perform studies on false positives)
+-	Mars (Models present day Mars)
+-	ModernEarth (Models present day Earth)
+-	ModernEarthS+CL (Models present day Earth with added sulfur and chlorine chemistry)
+-	Titan (Uses up to date data from the Cassini Huygens mission) 
+-	Wasp12b (for Hot Jupiter case studies)
+
+So, in order to use the temp.sh script, in the command line, use the command: 
+-	./temp.sh
+When running temp.sh for the first time it may need to be compiled as well (separately from compiling photochem) Use this command if necessary, to compile temp.sh:
+-	Chmod u+x temp.sh
+
+Once temp.sh is compiled once, you should not need to compile it again. If the following temp.sh questions do not appear in the command window upon running the script, then it needs to be compiled.
+
+First, you will be asked to type in the name of the template you wish to use. You may choose from the list of templates above. Next, you will be asked if you want to compile Photochem, (if you do, it will do a clean make) answer with y or n. The final Photochem question will be do you want to run Photochem, again, answer with y or n. 
+Upon answering yes, Photochem will then run until it has reached a converged solution using the template that you specified. Different templates may take different amounts of time to converge but the default maximum for Photochem is 10,000 steps. This means that if the model does not come to a converged solution in 10,000 steps, the model will quit. To learn more details about the convergence of the model see the readme link “what does the converged output look like?”. 
+To summarize, Use the following steps to Run Photochem with temp.sh:
+1.)	Choose the template you wish to run
+2.)	Run temp.sh using the command ./temp.sh
+3.)	Answer y or n to the question with regard to compiling photochem
+4.)	Answer y or n to the question with regard to running photochem
+5.)	Examine output files in the PHOTOCHEM directory
+Now, the way temp.sh works is this: it essentially copies the input files that are in the directory of the specified template, and copies them into the input files directory within PHOTOCHEM. This copy method is convenient when switching from one template case to another, but it is not so efficient when running the same template again and again. To maximize efficiency, you as the user, can follow these steps for iterative runs of the same template. To clarify, it is best to use temp.sh to copy the necessary input files for the first time, but thereafter, this method may be more suitable, and is very similar to the Climate method. To compile Photochem without temp.sh, one can use the command:
+-	make –f makefilePhotochem 
+or
+-	make –f makefilePhotochem clean
+These commands are for regular compiles and clean compiles respectively. To run Photochem use the command:
+-	./TOTCdev
+
+This is the executable for the main Photochem source code which is entitled TOTCtester.f where TOTC stands for The One True Code. TOTCtester.f can also be found in the main atmos directory along with ClimaDecoupled.f. 
+
 
 ***If you want to run the coupled Clima-Photochem model, do this:***
 
