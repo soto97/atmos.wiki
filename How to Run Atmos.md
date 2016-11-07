@@ -16,7 +16,7 @@ It is always better to start with 'cleaning' the code with 'ClimaMake clean':
 After compiliation, time to run the code:
 -       ./Clima.run
 
-To understand the output, refer to: [What Does The Converged Output Looks Like?] (https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
+To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
 
 
 
