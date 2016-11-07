@@ -18,6 +18,8 @@ After compiliation, time to run the code:
 
 To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
 
+If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ClimaDecoupled.f, and is located in the main atmos folder. 
+
 
 
 ***If you want to run the 'Photochem' portion of the 'Atmos', do this:***
