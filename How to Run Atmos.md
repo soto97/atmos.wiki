@@ -60,3 +60,28 @@ This is the executable for the main Photochem source code which is entitled Phot
 
 ***If you want to run the coupled Clima-Photochem model, do this:***
 
+Manual Coupling Instructions for Atmos:
+
+ANSWER:  The power of the coupled model is interactive chemistry:
+the climate responds to the photochemistry, and the photochemistry, in turn,
+responds to the atmosphere's temperature. Awesome, right?!You will initially need to run ONE of the models uncoupled (ICOUPLE=0) to generate an initial
+atmospheric state. I always run the photochemical model first, and this seems to work well.
+There may be some internal hardcoding, actually, that assumes PHOTO is being run first (sorry.). Here are your steps for "manual" coupling:
+1. Run Photo uncoupled (set ICOUPLE = 0 in input_photochem). Photo will automatically generate coupling files
+  in the /COUPLE folder for clima to use (or not). These files are:
+  * fromPhoto2Clima.dat: contains altitude, pressure, O3, water, Ch4, Co2, c2h6
+  * hcaer.photoout.out: hydrocarbons in the atmosphere
+  * mixing_ratios.dat: mixing ratio file for clima
+  * time_frak_photo.out: time ago (billions of years), pressure at bottom of atmosphere,
+                     fractal particles (=1 if yes), type of star (see PHOTOCHEM/INPUTFILES/README.txt),
+                      monsize (see PHOTOCHEM/INPUTFILES/README.txt), number of atmospheric layers2. Turn on ICOUPLE (=1) in clima.  Turning on coupling means Clima will ignore certain
+  inputs in input_clima.dat because it now gets these from the photochemical model outputs,
+  and it will ignore the mixing_ratios.dat in CLIMA/IO, instead
+  reading this in from /COUPLE/mixing_ratios.dat. You do not need to change PG0 (surface pressure)
+  in input_clima when coupling is on...it gets this from time_frak_photo.out.  You also do not
+  need to change SOLCON in input_clima...it will scale get this based on TIMEGA in time_frak_photo.
+ 
+3. Run Clima. When it finishes, it will generate certain files for Photo:
+  * fromClima2Photo.dat: file with altitude, temperature, water mixing ratio
+  * hcaer.climaout.out: sanity check that clima is dealing with hydrocarbons properly.
+                        you can ignore this.4. Set ICOUPLE = 1 in input_photochem and run photo...5. Run clima...6. Run photo...   When do you stop? Up to whatever convergence criteria you are happy with.
