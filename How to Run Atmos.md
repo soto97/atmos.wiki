@@ -62,10 +62,7 @@ This is the executable for the main Photochem source code which is entitled Phot
 
 Manual Coupling Instructions for Atmos:
 
-ANSWER:  The power of the coupled model is interactive chemistry:
-the climate responds to the photochemistry, and the photochemistry, in turn,
-responds to the atmosphere's temperature. Awesome, right?!You will initially need to run ONE of the models uncoupled (ICOUPLE=0) to generate an initial
-atmospheric state. I always run the photochemical model first, and this seems to work well.
+The power of the coupled model is interactive chemistry. The climate responds to the photochemistry, and the photochemistry, in turn, responds to the atmosphere's temperature. The user initially needs to run ONE of the models uncoupled (ICOUPLE=0) to generate an initial atmospheric state. I always run the photochemical model first, and this seems to work well.
 There may be some internal hardcoding, actually, that assumes PHOTO is being run first (sorry.). Here are your steps for "manual" coupling:
 1. Run Photo uncoupled (set ICOUPLE = 0 in input_photochem). Photo will automatically generate coupling files
   in the /COUPLE folder for clima to use (or not). These files are:
