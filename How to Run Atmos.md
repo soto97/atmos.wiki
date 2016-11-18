@@ -44,7 +44,7 @@ First, you will be asked to type in the name of the template you wish to use. Yo
 Upon answering yes, Photochem will then run until it has reached a converged solution using the template that you specified. Different templates may take different amounts of time to converge but the default maximum for Photochem is 10,000 steps. This means that if the model does not come to a converged solution in 10,000 steps, the model will quit. To learn more details about the convergence of the model see the readme link “what does the converged output look like?”. 
 To summarize, Use the following steps to Run Photochem with RunModels.scr:
 1.)	Choose the template you wish to run
-2.)	Run temp.sh using the command RunModels.scr
+2.)	Run RunModels.scr 
 3.)	Answer y or n to the question with regard to compiling photochem
 4.)	Answer y or n to the question with regard to running photochem
 5.)	Examine output files in the PHOTOCHEM directory
@@ -62,23 +62,23 @@ This is the executable for the main Photochem source code which is entitled Phot
 
 Manual Coupling Instructions for Atmos:
 
-The power of the coupled model is interactive chemistry. The climate responds to the photochemistry, and the photochemistry, in turn, responds to the atmosphere's temperature. The user initially needs to run ONE of the models uncoupled (ICOUPLE=0) to generate an initial atmospheric state. I always run the photochemical model first, and this seems to work well.
-There may be some internal hardcoding, actually, that assumes PHOTO is being run first (sorry.). Here are your steps for "manual" coupling:
-1. Run Photo uncoupled (set ICOUPLE = 0 in input_photochem). Photo will automatically generate coupling files
-  in the /COUPLE folder for clima to use (or not). These files are:
-  * fromPhoto2Clima.dat: contains altitude, pressure, O3, water, Ch4, Co2, c2h6
+The power of the coupled model is interactive chemistry. The climate responds to the photochemistry, and the photochemistry, in turn, responds to the atmosphere's temperature. The user initially needs to run ONE of the models uncoupled (ICOUPLE=0) to generate an initial atmospheric state. There may be some internal hardcoding, actually, that assumes PHOTO is being run first. But, if the user wants to run the Clima stand-alone, then set ICOUPLE = 0 in Clima code, and that should run Clima only. Here are the steps for "manual" coupling:
+
+1. Run Photo uncoupled (set ICOUPLE = 0 in input_photochem). Photo will automatically generate coupling files in the /COUPLE folder for clima to use (or not). These files are:
+  * fromPhoto2Clima.dat: contains altitude, pressure, O3, water, Ch4, CO2, c2h6
   * hcaer.photoout.out: hydrocarbons in the atmosphere
   * mixing_ratios.dat: mixing ratio file for clima
-  * time_frak_photo.out: time ago (billions of years), pressure at bottom of atmosphere,
-                     fractal particles (=1 if yes), type of star (see PHOTOCHEM/INPUTFILES/README.txt),
-                      monsize (see PHOTOCHEM/INPUTFILES/README.txt), number of atmospheric layers2. Turn on ICOUPLE (=1) in clima.  Turning on coupling means Clima will ignore certain
-  inputs in input_clima.dat because it now gets these from the photochemical model outputs,
-  and it will ignore the mixing_ratios.dat in CLIMA/IO, instead
-  reading this in from /COUPLE/mixing_ratios.dat. You do not need to change PG0 (surface pressure)
-  in input_clima when coupling is on...it gets this from time_frak_photo.out.  You also do not
-  need to change SOLCON in input_clima...it will scale get this based on TIMEGA in time_frak_photo.
+  * time_frak_photo.out: time ago (billions of years), pressure at bottom of atmosphere, fractal particles 
+    (=1 if yes), type of star (see PHOTOCHEM/INPUTFILES/README.txt), monsize (see PHOTOCHEM/INPUTFILES/README.txt), number of atmospheric layers.
+
+2. Turn on ICOUPLE (=1) in clima.  Turning on coupling means Clima will ignore certain inputs in 
+input_clima.dat because it now gets these from the photochemical model outputs, and it will ignore the mixing_ratios.dat in CLIMA/IO, instead reading this in from /COUPLE/mixing_ratios.dat. You do not need to change PG0 (surface pressure) in input_clima when coupling is on. Clima gets this from time_frak_photo.out.  You also do not need to change SOLCON in input_clima. It will scaled this based on TIMEGA in time_frak_photo.
  
 3. Run Clima. When it finishes, it will generate certain files for Photo:
   * fromClima2Photo.dat: file with altitude, temperature, water mixing ratio
-  * hcaer.climaout.out: sanity check that clima is dealing with hydrocarbons properly.
-                        you can ignore this.4. Set ICOUPLE = 1 in input_photochem and run photo...5. Run clima...6. Run photo...   When do you stop? Up to whatever convergence criteria you are happy with.
+  * hcaer.climaout.out: sanity check that clima is dealing with hydrocarbons properly. You can ignore this. 
+
+4. Set ICOUPLE = 1 in input_photochem and run photo...
+5. Run clima...
+6. Run photo...   
+When do you stop? Up to whatever convergence criteria you are happy with.
