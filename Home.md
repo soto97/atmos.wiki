@@ -10,9 +10,7 @@ The wiki itself is actually a git repository, which means you can clone it, edit
 
 Go ahead and try:
 
-```
-$ git clone https://ravikopparapu@bitbucket.org/ravikopparapu/how-to-run-atmos.git/wiki
-```
+$ git clone https://soto97@bitbucket.org/soto97/how-to-run-atmos.git/wiki
 
 Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
 
