@@ -2,7 +2,7 @@
 
 I made a copy of Ravi Kopparapu's wiki that explains how to run the classic Kasting 1D photochemical and energy balance models. Kopparapu's original wiki is located at: https://bitbucket.org/ravikopparapu/how-to-run-atmos/wiki/How%20to%20Run%20Atmos
 
-The actual wiki is in a separate page in this wiki directory. Here's the [How to Run Atmos](https://bitbucket.org/soto97/how-to-run-atmos/wiki/How%20to%20Run%20Atmos) wiki.
+The actual wiki is in a separate page in this wiki directory. Here's the **[How to Run Atmos](https://bitbucket.org/soto97/how-to-run-atmos/wiki/How%20to%20Run%20Atmos) wiki**.
 
 
 ## Wiki features
