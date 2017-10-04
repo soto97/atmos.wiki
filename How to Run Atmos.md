@@ -1,8 +1,33 @@
 [Go back to 'README' for Atmos](https://bitbucket.org/vpl/atmos)
+# Overview of the models included in Atmos #
 
-***If you want to run the 'Climate' portion of 'Atmos', do this:***
+## What is the Atmos code? ##
+This is a coupled photochemistry-climate code. This model leverages the work by the Kasting, Zahnle, and Catling groups and represents an effort to merge the various versions and features of the codes that have been developed over the years by the groups using the code. Ashley Horan and Shawn Domagal-Goldman, using the past work of Antigona Segura as a guide, coupled the modern versions of photochem and clima together.
 
-Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: (1) input_clima.dat, where several parameters like the number of steps to run the model, the surface and the top pressure, surface temperature and surface albedo, solar constant and other switches are varied.  (2) mixing_ratios.dat, where the species mixingratios are adjusted. Note that, You only need to change these files once before the start of the run. There are standard set of input files already included with the release. They are located in atmos/CLIMA/IO/TEMPLATES/ location. The the three templates that are available currently (1) Archean Earth + Haze (2) Archean Earth + Haze + Sulfur species (3) Modern Earth template that reproduces modern Earth. We will soon add 'Early and Current Mars' templates too.
+The model development was supported by NASA Astrobiology Institute's  Virtual Planetary Laboratory lead team, supported by NASA under cooperative agreement NNH05ZDA001C.
+
+## Atmos pedigree ##
+
+
+# CLIMA, the 1D climate model #
+## CLIMA code structure ##
+
+
+
+## How to run the 'Climate' portion of 'Atmos'##
+
+Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: 
+
+1. input_clima.dat, where several parameters like the number of steps to run the model, the surface and the top pressure, surface temperature and surface albedo, solar constant and other switches are varied.  
+2. mixing_ratios.dat, where the species mixing ratios are adjusted. 
+
+*Note*: You only need to change these files once before the start of the run. There are standard set of input files already included with the release. They are located in atmos/CLIMA/IO/TEMPLATES/ location. The the three templates that are available currently: 
+
+1. Archean Earth + Haze 
+2. Archean Earth + Haze + Sulfur species 
+3. Modern Earth template that reproduces modern Earth. 
+
+We will soon add 'Early and Current Mars' templates too.
 
 For just testing the code, You can copy one of these template files (i.e, both input_clima.dat and mixing_ratios.dat, for each of the three types of the templates) to your input directory 'atmos/CLIMA/IO'. Then, after compiling and running and getting a feel for the code, you can change the 'input_clima.dat' and 'mixing_ratios.dat' according to your needs.
  
@@ -21,8 +46,11 @@ To understand the output, refer to: [What Does The Converged Output Looks Like?]
 If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ClimaMain.f, and is located in the main atmos folder. 
 
 
+# PHOTOCHEM, the 1D photochemical model #
 
-***If you want to run the 'Photochem' portion of the 'Atmos', do this:***
+## PHOTOCHEM code structure #
+
+## How to run the 'Photochem' portion of the 'Atmos'##
 
 Similar to running the Climate code, Photochem also needs to be compiled before doing runs but this has been conveniently accounted for in a mini script called 'RunModels.sh'. Photochem model allows the user to run a variety templates that incorporate input files for various atmospheric cases that are then used in order to run Photochem. Users can choose to run one of the following atmospheric cases:
 -	Archean+haze (models Archean Earth)
@@ -58,7 +86,11 @@ These commands are for regular compiles and clean compiles respectively. To run 
 This is the executable for the main Photochem source code which is entitled PhotoMain.f.  This can also be found in the main atmos directory along with ClimaMain.f. 
 
 
-***If you want to run the coupled Clima-Photochem model, do this:***
+# Coupled photochemistry-climate model#
+
+## Coupled model code structure #
+
+## How to run the coupled Clima-Photochem model #
 
 Manual Coupling Instructions for Atmos:
 
