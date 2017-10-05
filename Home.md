@@ -1,4 +1,4 @@
-# Welcome
+# Documentation for Atmos, PHOTOCHEM, and CLIMA
 This wiki is a one-stop-shop for instructions on running and modifying the coupled 1D photochemical and climate model. Throughout this wiki, the coupled model is often called Atmos, while the photochemical model is PHOTOCHEM and the climate model is CLIMA.
 
 If you want to learn how to use Atmos, CLIMA, and/or PHOTOCHEM, then go here: **[How to Run Atmos](https://bitbucket.org/soto97/how-to-run-atmos/wiki/How%20to%20Run%20Atmos) wiki**. There is also a map of the [Atmos directory structure](https://bitbucket.org/themartians/atmos/wiki/atmos_directory_structure). Finally, you should check that the model is running correctly by using a pre-existing template to compare your results with some [converged output examples](https://bitbucket.org/themartians/atmos/wiki/Converged_Output_Examples).
@@ -8,7 +8,7 @@ This wiki also provides details on the [contributors](https://bitbucket.org/them
 This wiki is made up of the scattered wiki's created by [Ravi Kopparapu](https://bitbucket.org/ravikopparapu).
 
 
-## Wiki features
+### Wiki features
 
 This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. [Bitbucket documentation](https://confluence.atlassian.com/display/BITBUCKET/Use+a+wiki) has more information about how using a wiki.
 
@@ -21,8 +21,6 @@ $ git clone https://bitbucket.org/themartians/atmos.git/wiki
 ```
 
 Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
-
-## Syntax highlighting
 
 
 You can also highlight snippets of text (we use the excellent [Pygments][] library).
@@ -43,6 +41,3 @@ def wiki_rocks(text):
 
 You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
 [lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
