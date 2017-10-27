@@ -77,7 +77,7 @@ The `IO` folder is where the simulation specific data and inputs are placed.
 
 
 
-## How to run the 'Climate' portion of 'Atmos'##
+## How to run CLIMA: Basics ##
 
 Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: 
 
@@ -110,6 +110,15 @@ After compiliation, time to run the code:
 To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
 
 If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ClimaMain.f, and is located in the main atmos folder. 
+
+
+## How to run CLIMA: Variations ##
+
+### Forward Runs ###
+Running the Climate code for several steps (sometimes 100s or 1000s) is called "Forward run". This is where we run the code for convergence, determining the surface temperature self-consistently from the fluxes. 
+
+### Inverse Runs ###
+There is another way to run the code, called "inverse" calculations. This inverse calculation skips the temperature calculation within the code, and the user specifies the surface temperature, rather than let the code calculate self-consistently, and obtains the corresponding fluxes. The code is not run for any 'convergence' here, and this method is very quick. All the habitable zone calculations that have been published with this model have used this inverse calculation method. There are advantages and disadvantages, and how much error we are ok to tolerate with inverse calculations. 
 
 
 # PHOTOCHEM, the 1D photochemical model #
