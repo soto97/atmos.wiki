@@ -101,11 +101,12 @@ This model can work alone or coupled to a photochemical model. Modifications for
 Input data files required by the program are:
 ```
      Unit   File
-      3     H2O_tables.pdatC      4     solar_data_38.pdat (Read by 2-stream code)
+      3     H2O_tables.pdatC      
+      4     solar_data_38.pdat (Read by 2-stream code)
       8     nearir_expsums.pdat
       9     CO2_tables.pdat
      20     ir_expsums.pdat
-        21         BIG_DATAFILE.dat
+     21     BIG_DATAFILE.dat
 ```
 
 The vertical grid is staggered between temperature and flux grid points. The flux grid is defined from the very top of the atmosphere (J=1) to the ground (J=ND). The temperature grid points are halfway between the flux points, except for T(ND) which is located at the ground.
