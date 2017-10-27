@@ -169,10 +169,14 @@ It is always better to start with `cleaning` the code with `ClimaMake clean`:
 ```
 
  To compile the Climate code portion, simply use the command:
--	make –f ClimaMake
+```
+make –f ClimaMake
+```
 
 After compiliation, time to run the code:
--       ./Clima.run
+```
+./Clima.run
+```
 
 To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
 
