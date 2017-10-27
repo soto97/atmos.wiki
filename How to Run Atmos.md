@@ -195,6 +195,20 @@ There is another way to run the code, called "inverse" calculations. This invers
 # PHOTOCHEM, the 1D photochemical model #
 
 ## PHOTOCHEM code structure #
+The top level structure of the photochemical model, PHOTOCHEM, looks like:
+```
+PHOTOCHEM
+|-- DATA/
+|-- DOCUMENTS/
+|-- INPUTFILES/
+|-- LINPACK/
+|-- OBJECTFILES/
+|-- OUTPUT/
+|-- QUADPACK/
+|-- SUBROUTINES/
+|-- TODOlist
+`-- convdist.f
+```
 
 ## How to run the 'Photochem' portion of the 'Atmos'##
 
