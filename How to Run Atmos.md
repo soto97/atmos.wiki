@@ -165,7 +165,7 @@ Once the input file parameters are properly chosen, it is time to compile the co
 It is always better to start with `cleaning` the code with `ClimaMake clean`: 
 
 ```
--       make -f ClimaMake clean
+make -f ClimaMake clean
 ```
 
  To compile the Climate code portion, simply use the command:
