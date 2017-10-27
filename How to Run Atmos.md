@@ -8,6 +8,10 @@ The model development was supported by NASA Astrobiology Institute's  Virtual Pl
 
 ## Atmos pedigree ##
 
+### CLIMA PEDIGREE ###
+This program is a modified version of the climate model SURFTEM made by James Kasting. The program has been modified by Michael Mischna (mm), Alex Pavlov (AP), Kara Krelove (KK), Hilary Justh (HJ), Ravi Kopparapu (RK), Ramses Ramirez(RR), and Antigona Segura (AS). Some changes are identified with the initials of the author.
+
+
 ## Top level code structure ##
 The top level structure of the code looks like:
 ```
@@ -46,6 +50,9 @@ The top level structure of the code looks like:
 ```
 The `CLIMA` folder contains the 1-dimensional (1D) climate model while the `PHOTOCHEM` folder contains the 1D photochemistry model. The make files for both models, however, are at the top level of the Atmos code.
 
+
+
+
 # CLIMA, the 1D climate model #
 ## CLIMA code structure ##
 The top level structure of the climate model, CLIMA, looks like:
@@ -73,7 +80,74 @@ CLIMA
 |-- copy.py
 `-- license.txt
 ```
-The `IO` folder is where the simulation specific data and inputs are placed.
+The `IO` folder is where the simulation specific data and inputs are placed. The code is mostly written in f77 but is compiled in f90 and it contains some f90 features. ***Units in cgs unless otherwise is stated.***
+
+This code is a 1-D, cloud-free, radiative-convective climate model. The calculation of temperature profiles begins with an initial temperature-pressure profile and a solar constant. The net absorbed solar radiation is calculated by a delta two-stream approximation (Toon, et al. JGR Vol. 94, 16287-16301, 1989). It uses 4-term correlated k coefficients to parameterize absorption by O3, CO2, H2O, O2 and CH4 in 38 spectral intervals.
+
+The IR is calculated by the RRTM routine developed by Mlawer et. al (JGR, Vol.102 (D14), 16663-16682, 1997). It uses 16 term sums in each of its spectral bands in which the k-coefficients are concentrated in areas of most rapidly changing absorption. The version 3.0 of RRTM was implemeted on August/2003 (www.rtweb.aer.com).
+
+When the mixing ratio of CO2 is greater than CO2MAX, the maximum level of CO2 that RRTM can manage, the former IR subroutine is used. (Pavlov et al. J. Geophys. Res. 105: 11,981-11,990, 2000).
+
+
+   
+c  Temperature in each layer is calculated from:
+c              dT/dt = - (g/c_p) dF/dp
+c  in this case the derivates are partial. T= temperature, t= time, 
+c  g= gravitational constant, F=Flux, c_p= Heat capacity, p=pressure.
+
+c  Two types of reach convergence have been set up. One uses a non-strict
+c  time stepping mode which is faster and better for high O2-low CO2 runs,
+c  like present Earth. The other one is slower but needed on high CO2 
+c  atmospheres. 
+
+c  This model can work alone or coupled to a photochemical model. 
+c  Modifications for the coupled mode were made by Kara Krelove.  
+
+c Input data files required by the program are:
+C     Unit   File
+C      3     H2O_tables.pdatC      4     solar_data_38.pdat (Read by 2-stream code)
+C      8     nearir_expsums.pdat
+c      9     CO2_tables.pdat
+c     20     ir_expsums.pdat
+c        21         BIG_DATAFILE.dat
+
+C
+C   THE VERTICAL GRID IS STAGGERED BETWEEN TEMPERATURE AND FLUX
+C   GRID POINTS.  THE FLUX GRID IS DEFINED FROM THE VERY TOP OF THE
+C   ATMOSPHERE (J=1) TO THE GROUND (J=ND).  THE TEMPERATURE GRID POINTS
+C   ARE HALFWAY BETWEEN THE FLUX POINTS, EXCEPT FOR T(ND) WHICH IS
+C   LOCATED AT THE GROUND.
+C
+C   PARAMETERS:
+C   ND = # OF ALTITUDE POINTS  (J)
+C   NF = # OF FREQUENCIES  (N)
+C   NA = # OF ANGLES  (M)
+C   NS = # OF CHEMICAL SPECIES  (I)
+C   NT = # OF TEMPERATURES IN THE STEAM TABLE
+C   NSOL = # OF SOLAR FREQUENCIES
+C
+C   T = TEMPERATURE (K)
+C   P = PRESSURE (bar)
+C   Z = LOG PRESSURE + A CONSTANT (ZCON)
+C   PF = PRESSURE AT FLUX GRID POINTS
+C   ZF = LOG P AT FLUX POINTS
+C   ALT = ALTITUDE (KM)
+C   GAM = DTDZ
+C   BVK = PLANCK FUNCTION
+C   LAM = WAVELENGTHS (MICRONS)
+C   AV = FREQUENCIES (1/S)
+C   TAU = SLANT OPTICAL DEPTH TO OTHER PRESSURE LEVELS
+C   F = INTEGRATED NET FLUX
+C   FS = INTEGRATED SOLAR FLUX
+C   FI = SPECIES MIXING RATIOS   1 = water, 2 = co2, 3 = ch4, 4 = o3, 5 = ethane
+C   FH2O - H2O MIXING RATIO
+C   T,TN - TEMPERATURES
+C   FLAGCONVEC - Tags for the type of convection
+c                1. = Water moist adiabat
+c                2. = Water dry diabat
+c                3. = CO2 adiabat 
+c                0. = Non convective layer
+
 
 
 
@@ -191,3 +265,8 @@ input_clima.dat because it now gets these from the photochemical model outputs, 
 When do you stop? Up to whatever convergence criteria you are happy with.
 
 Automatic Coupling Instructions for Atmos:
+
+
+# References #
+Mlawer et. al (JGR, Vol.102 (D14), 16663-16682, 1997)
+Pavlov et al. J. Geophys. Res. 105: 11,981-11,990, 2000
