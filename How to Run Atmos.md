@@ -88,66 +88,58 @@ The IR is calculated by the RRTM routine developed by Mlawer et. al (JGR, Vol.10
 
 When the mixing ratio of CO2 is greater than CO2MAX, the maximum level of CO2 that RRTM can manage, the former IR subroutine is used. (Pavlov et al. J. Geophys. Res. 105: 11,981-11,990, 2000).
 
+Temperature in each layer is calculated from:
+```
+              dT/dt = - (g/c_p) dF/dp
+```
+where the derivates are partial and T= temperature, t= time, g= gravitational constant, F=Flux, c_p= Heat capacity, and p=pressure.
 
-   
-c  Temperature in each layer is calculated from:
-c              dT/dt = - (g/c_p) dF/dp
-c  in this case the derivates are partial. T= temperature, t= time, 
-c  g= gravitational constant, F=Flux, c_p= Heat capacity, p=pressure.
+Two types of reach convergence have been set up. One uses a non-strict time stepping mode which is faster and better for high O2-low CO2 runs, like present Earth. The other one is slower but needed on high CO2 atmospheres. 
 
-c  Two types of reach convergence have been set up. One uses a non-strict
-c  time stepping mode which is faster and better for high O2-low CO2 runs,
-c  like present Earth. The other one is slower but needed on high CO2 
-c  atmospheres. 
+This model can work alone or coupled to a photochemical model. Modifications for the coupled mode were made by Kara Krelove.  
 
-c  This model can work alone or coupled to a photochemical model. 
-c  Modifications for the coupled mode were made by Kara Krelove.  
+Input data files required by the program are:
+```
+     Unit   File
+      3     H2O_tables.pdatC      4     solar_data_38.pdat (Read by 2-stream code)
+      8     nearir_expsums.pdat
+      9     CO2_tables.pdat
+     20     ir_expsums.pdat
+        21         BIG_DATAFILE.dat
+```
 
-c Input data files required by the program are:
-C     Unit   File
-C      3     H2O_tables.pdatC      4     solar_data_38.pdat (Read by 2-stream code)
-C      8     nearir_expsums.pdat
-c      9     CO2_tables.pdat
-c     20     ir_expsums.pdat
-c        21         BIG_DATAFILE.dat
+The vertical grid is staggered between temperature and flux grid points. The flux grid is defined from the very top of the atmosphere (J=1) to the ground (J=ND). The temperature grid points are halfway between the flux points, except for T(ND) which is located at the ground.
 
-C
-C   THE VERTICAL GRID IS STAGGERED BETWEEN TEMPERATURE AND FLUX
-C   GRID POINTS.  THE FLUX GRID IS DEFINED FROM THE VERY TOP OF THE
-C   ATMOSPHERE (J=1) TO THE GROUND (J=ND).  THE TEMPERATURE GRID POINTS
-C   ARE HALFWAY BETWEEN THE FLUX POINTS, EXCEPT FOR T(ND) WHICH IS
-C   LOCATED AT THE GROUND.
-C
-C   PARAMETERS:
-C   ND = # OF ALTITUDE POINTS  (J)
-C   NF = # OF FREQUENCIES  (N)
-C   NA = # OF ANGLES  (M)
-C   NS = # OF CHEMICAL SPECIES  (I)
-C   NT = # OF TEMPERATURES IN THE STEAM TABLE
-C   NSOL = # OF SOLAR FREQUENCIES
-C
-C   T = TEMPERATURE (K)
-C   P = PRESSURE (bar)
-C   Z = LOG PRESSURE + A CONSTANT (ZCON)
-C   PF = PRESSURE AT FLUX GRID POINTS
-C   ZF = LOG P AT FLUX POINTS
-C   ALT = ALTITUDE (KM)
-C   GAM = DTDZ
-C   BVK = PLANCK FUNCTION
-C   LAM = WAVELENGTHS (MICRONS)
-C   AV = FREQUENCIES (1/S)
-C   TAU = SLANT OPTICAL DEPTH TO OTHER PRESSURE LEVELS
-C   F = INTEGRATED NET FLUX
-C   FS = INTEGRATED SOLAR FLUX
-C   FI = SPECIES MIXING RATIOS   1 = water, 2 = co2, 3 = ch4, 4 = o3, 5 = ethane
-C   FH2O - H2O MIXING RATIO
-C   T,TN - TEMPERATURES
-C   FLAGCONVEC - Tags for the type of convection
-c                1. = Water moist adiabat
-c                2. = Water dry diabat
-c                3. = CO2 adiabat 
-c                0. = Non convective layer
-
+PARAMETERS:
+```
+   ND = # OF ALTITUDE POINTS  (J)
+   NF = # OF FREQUENCIES  (N)
+   NA = # OF ANGLES  (M)
+   NS = # OF CHEMICAL SPECIES  (I)
+   NT = # OF TEMPERATURES IN THE STEAM TABLE
+   NSOL = # OF SOLAR FREQUENCIES
+   T = TEMPERATURE (K)
+   P = PRESSURE (bar)
+   Z = LOG PRESSURE + A CONSTANT (ZCON)
+   PF = PRESSURE AT FLUX GRID POINTS
+   ZF = LOG P AT FLUX POINTS
+   ALT = ALTITUDE (KM)
+   GAM = DTDZ
+   BVK = PLANCK FUNCTION
+   LAM = WAVELENGTHS (MICRONS)
+   AV = FREQUENCIES (1/S)
+   TAU = SLANT OPTICAL DEPTH TO OTHER PRESSURE LEVELS
+   F = INTEGRATED NET FLUX
+   FS = INTEGRATED SOLAR FLUX
+   FI = SPECIES MIXING RATIOS   1 = water, 2 = co2, 3 = ch4, 4 = o3, 5 = ethane
+   FH2O - H2O MIXING RATIO
+   T,TN - TEMPERATURES
+   FLAGCONVEC - Tags for the type of convection
+                1. = Water moist adiabat
+                2. = Water dry diabat
+                3. = CO2 adiabat 
+                0. = Non convective layer
+```
 
 
 
