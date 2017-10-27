@@ -101,7 +101,7 @@ This model can work alone or coupled to a photochemical model. Modifications for
 Input data files required by the program are:
 ```
      Unit   File
-      3     H2O_tables.pdatC      
+      3     H2O_tables.pdat      
       4     solar_data_38.pdat (Read by 2-stream code)
       8     nearir_expsums.pdat
       9     CO2_tables.pdat
