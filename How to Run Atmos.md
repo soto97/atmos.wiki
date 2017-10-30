@@ -243,11 +243,17 @@ To summarize, Use the following steps to Run Photochem with RunModels.sh:
 5. Examine output files in the PHOTOCHEM directory
 
 Now, the way RunModels.sh works is this: it essentially copies the input files that are in the directory of the specified template, and copies them into the input files directory within PHOTOCHEM. This copy method is convenient when switching from one template case to another, but it is not so efficient when running the same template again and again. To maximize efficiency, you as the user, can follow these steps for iterative runs of the same template. To clarify, it is best to use RunModels.sh to copy the necessary input files for the first time, but thereafter, this method may be more suitable, and is very similar to the Climate method. To compile Photochem without RunModels.sh, one can use the command:
--	make –f Photomake 
+```
+make –f Photomake 
+```
 or
--	make –f Photomake clean
+```
+make –f Photomake clean
+```
 These commands are for regular compiles and clean compiles respectively. To run Photochem use the command:
--	./Photo.run
+```
+./Photo.run
+```
 
 This is the executable for the main Photochem source code which is entitled PhotoMain.f.  This can also be found in the main atmos directory along with ClimaMain.f. 
 
