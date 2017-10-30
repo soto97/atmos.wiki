@@ -178,9 +178,9 @@ After compiliation, time to run the code:
 ./Clima.run
 ```
 
-To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/ravikopparapu/output-examples/wiki/Converged%20Output%20Examples)
+To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/themartians/atmos/wiki/Converged_Output_Examples)
 
-If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ClimaMain.f, and is located in the main atmos folder. 
+If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ```ClimaMain.f```, and is located in the main atmos folder. 
 
 
 ## How to run CLIMA: Variations ##
@@ -213,6 +213,7 @@ PHOTOCHEM
 ## How to run the 'Photochem' portion of the 'Atmos'##
 
 Similar to running the Climate code, Photochem also needs to be compiled before doing runs but this has been conveniently accounted for in a mini script called 'RunModels.sh'. Photochem model allows the user to run a variety templates that incorporate input files for various atmospheric cases that are then used in order to run Photochem. Users can choose to run one of the following atmospheric cases:
+
 * Archean+haze (models Archean Earth)
 * High O2 (templates to perform studies on false positives)
 * Mars (Models present day Mars)
@@ -225,6 +226,7 @@ So, in order to use the RunModels.sh script, in the command line, use the comman
 ```
 	./RunModels.sh
 ```
+
 When running RunModels.sh for the first time it may need to be compiled as well (separately from compiling photochem) Use this command if necessary, to compile RunModels.sh:
 ```
 	Chmod u+x RunModels.sh
@@ -232,9 +234,10 @@ When running RunModels.sh for the first time it may need to be compiled as well 
 
 Once RunModels.sh is compiled once, you should not need to compile it again. If the following RunModels.sh questions do not appear in the command window upon running the script, then it needs to be compiled.
 
-First, you will be asked to type in the name of the template you wish to use. You may choose from the list of templates above. Next, you will be asked if you want to compile Photochem, (if you do, it will do a clean make) answer with y or n. The final Photochem question will be do you want to run Photochem, again, answer with y or n. 
-Upon answering yes, Photochem will then run until it has reached a converged solution using the template that you specified. Different templates may take different amounts of time to converge but the default maximum for Photochem is 10,000 steps. This means that if the model does not come to a converged solution in 10,000 steps, the model will quit. To learn more details about the convergence of the model see the readme link “what does the converged output look like?”. 
-To summarize, Use the following steps to Run Photochem with RunModels.sh:
+First, you will be asked to type in the name of the template you wish to use. You may choose from the list of templates above. Next, you will be asked if you want to compile Photochem, (if you do, it will do a clean make) answer with y or n. The final Photochem question will be "Do you want to run Photochem?", again, answer with y or n. 
+Upon answering yes, Photochem will then run until it has reached a converged solution using the template that you specified. Different templates may take different amounts of time to converge but the default maximum for Photochem is 10,000 steps. This means that if the model does not come to a converged solution in 10,000 steps, the model will quit. To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/themartians/atmos/wiki/Converged_Output_Examples) 
+
+To summarize, use the following steps to Run Photochem with RunModels.sh:
 
 1. Choose the template you wish to run
 2. Run RunModels.sh 
@@ -242,7 +245,8 @@ To summarize, Use the following steps to Run Photochem with RunModels.sh:
 4. Answer y or n to the question with regard to running photochem
 5. Examine output files in the PHOTOCHEM directory
 
-Now, the way RunModels.sh works is this: it essentially copies the input files that are in the directory of the specified template, and copies them into the input files directory within PHOTOCHEM. This copy method is convenient when switching from one template case to another, but it is not so efficient when running the same template again and again. To maximize efficiency, you as the user, can follow these steps for iterative runs of the same template. To clarify, it is best to use RunModels.sh to copy the necessary input files for the first time, but thereafter, this method may be more suitable, and is very similar to the Climate method. To compile Photochem without RunModels.sh, one can use the command:
+Now, the way ```RunModels.sh``` works is this: it essentially copies the input files that are in the directory of the specified template, and copies them into the input files directory within PHOTOCHEM. This copy method is convenient when switching from one template case to another, but it is not so efficient when running the same template again and again. To maximize efficiency, you as the user, can follow these steps for iterative runs of the same template. To clarify, it is best to use ```RunModels.sh``` to copy the necessary input files for the first time, but thereafter, this method may be more suitable, and is very similar to the Climate method. To compile Photochem without ```RunModels.sh```, one can use the command:
+
 ```
 make –f Photomake 
 ```
@@ -255,7 +259,7 @@ These commands are for regular compiles and clean compiles respectively. To run 
 ./Photo.run
 ```
 
-This is the executable for the main Photochem source code which is entitled PhotoMain.f.  This can also be found in the main atmos directory along with ClimaMain.f. 
+This is the executable for the main Photochem source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f````. 
 
 
 # Coupled photochemistry-climate model#
