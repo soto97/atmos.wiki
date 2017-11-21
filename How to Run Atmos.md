@@ -8,7 +8,7 @@ The model development was supported by NASA Astrobiology Institute's  Virtual Pl
 
 ## Atmos pedigree ##
 
-### CLIMA PEDIGREE ###
+### CLIMA Pedigree ###
 This program is a modified version of the climate model SURFTEM made by James Kasting. The program has been modified by Michael Mischna (mm), Alex Pavlov (AP), Kara Krelove (KK), Hilary Justh (HJ), Ravi Kopparapu (RK), Ramses Ramirez(RR), and Antigona Segura (AS). Some changes are identified with the initials of the author.
 
 
