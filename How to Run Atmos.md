@@ -1,4 +1,5 @@
-[Go back to 'README' for Atmos](https://bitbucket.org/vpl/atmos)
+[TOC]
+
 # Overview of the models included in Atmos #
 
 ## What is the Atmos code? ##
@@ -260,6 +261,21 @@ These commands are for regular compiles and clean compiles respectively. To run 
 ```
 
 This is the executable for the main Photochem source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f````. 
+
+## Creating a new template for PHOTOCHEM ##
+
+### What's in the PHOTOCHEM TEMPLATES folder? ##
+The ```TEMPLATES``` folder contains the following files:
+````
+.
+|-- PLANET.dat
+|-- in.dist
+|-- input_photchem.dat
+|-- parameters.inc
+|-- reactions.rx
+`-- species.dat
+```
+Each one of these files need to be modified for the particular application.
 
 
 # Coupled photochemistry-climate model#
