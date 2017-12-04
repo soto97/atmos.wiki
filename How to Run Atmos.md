@@ -260,13 +260,14 @@ These commands are for regular compiles and clean compiles respectively. To run 
 ./Photo.run
 ```
 
-This is the executable for the main Photochem source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f````. 
+This is the executable for the main Photochem source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f```. 
 
 ## Creating a new template for PHOTOCHEM ##
 
 ### What's in the PHOTOCHEM TEMPLATES folder? ##
 The ```TEMPLATES``` folder contains the following files:
-````
+
+```
 .
 |-- PLANET.dat
 |-- in.dist
@@ -275,6 +276,7 @@ The ```TEMPLATES``` folder contains the following files:
 |-- reactions.rx
 `-- species.dat
 ```
+
 Each one of these files need to be modified for the particular application.
 
 
