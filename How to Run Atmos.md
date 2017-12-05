@@ -260,7 +260,7 @@ These commands are for regular compiles and clean compiles respectively. To run 
 ./Photo.run
 ```
 
-This is the executable for the main Photochem source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f```. 
+This is the executable for the main PHOTOCHEM source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f```. 
 
 ## Creating a new template for PHOTOCHEM ##
 
@@ -279,7 +279,127 @@ The ```TEMPLATES``` folder contains the following files:
 
 Each one of these files need to be modified for the particular application.
 
+The ```parameters.inc``` files contains a number of parameter declarations for the photochemical code. Each line in the file has the format ```PARAMETER(variable=value, variable=value,etc.)```, and the variables included in each line are:
 
+line 1: 4 integers.  NZ,NQ,NP,NQ1
+:  NZ is the number of atmospheric layers in the model. NQ is the number of long-lived species in the model. NQ1 is the number of long-lived species + the number of particles species computed separately (most runs have particles as long-lived so NQ=NQ1). NP the number of particle species
+
+line 2: 2 integers. NEQ,LDA
+:
+
+line 3: 5 integers. NR, NSP, NSP1, NSP2, NMAX
+:       NR the number of photochemical reactions in the model run. NSP2 is the total number of species in the model (including long lived, short-lived and inert)
+
+line 4: 2 integers. kw,kj
+:       KW is the maximum number of wl intervals. KJ is the number of photolysis reactions
+
+line 5: 1 integer. ks
+:       KS is the # of photochemical species
+
+line 6: 1 integer. NAQ
+:        NAQ is the number of aqueous phase species
+
+line 7: 1 integer. NT
+:        NT is the number of temperatures in sulfate/H2O vapor pressure file (DATA/aerosol.table)
+
+line 8: 1 integer. NF
+:        NF=number of pressures per temperature in DATA/aerosol.table
+
+line 9: 3 integers. ML,ML1,ML2
+:
+
+line 10: 1 integer. kin
+:        KIN is the file unit for cross sections (opened and closed each usage)
+
+The ```PLANET.dat``` file includes information about the planet being simulated, e.g., Earth or Mars, etc. The contents of this file look like (this example is for Mars):
+```
+373.0    = G, Gravity - Earth=980.7, Mars=373.0
+0.43     = FSCALE, Solar Flux Scaling - Earth=1.0, Mars=0.43
+0.215    = ALB, Surface Albedo - Earth=0.25, Mars=0.215
+1.5E6    = ZTROP, Height of the tropopause - typically Earth=11km, Mars=15km
+0.01     = FAR       Ar partial pressure on modern Earth  = ? for Mars
+3.3766E8 = R0    Radius of Earth  - this times 0.53 for Mars (verify)
+0.0063   = P0  = surface pressure of modern Earth in atm ( 0.0063 for Mars)
+MARS     = PLANET  string naming the planet for extra changes (MARS is the only other option for the moment)
+3.5      = TIMEGA - time in Ga, for modifying the solar flux
+0        = IRESET
+13       = msun
+
+-below here are not read in.  They are from Shawn's Planet.earth file but are handled differently here.
+
+choices for msun (these numbers are from photgrid.f)
+      msun = 12    !Gj 581 from Lucianne
+      msun = 13    !high resolution solar data from ATLAS1/3 (Thullier et al 2004)
+      msun = 14    !kevin's data from photo.dat
+      msun = 15    !AD Leo from VPL climate DB
+      msun = 16    !AD LEO from VPL website
+      msun = 17    !T3200.dat
+      msun = 18    !K2V
+      msun = 19    !F2V
+      msun = 76    !GJ876
+      msun = 20    !M8V
+      msun = 21    !M5V
+      msun = 22    !G0V star for wasp12b (first Hot Jupiter model)
+
+11    = JTROP, Grid layer marking the tropopause height, depends on ZTROP and DELZ
+1.0E5 = DELZ, Height of each atm layer - Earth=1.0E5, Mars=2.0E5 (cm)
+```
+
+The settings for the actual photochemical calculations are set in ```input_photchem.dat```, which looks like: 
+```
+*** Set parameters for the Mars Sholes ***
+* Write the number after the 11th space
+*2345678901Here
+
+AGL=       0.5
+ISEASON=   1
+IZYO2=     0
+LGRID=     0
+IO2=       0
+INO=       1
+EPSJ=      1.E-9
+PRONO=     0.0
+frak=      0
+HCDENS=    0.63
+ICOUPLE=   0
+monsize=   0
+ZY=	   50.
+
+C ***** SET MODEL PARAMETERS *****
+C     AGL = DIURNAL AVERAGING FACTOR FOR PHOTORATES
+C     ISEASON = TELLS WHETHER P AND T VARY WITH TIME (THEY DON'T FOR
+C               ISEASON < 3)
+C     IZYO2 = TELLS WHETHER SOLAR ZENITH ANGLE VARIES WITH TIME (0 SAYS
+C             IT DOESN'T; 1 SAYS IT DOES)
+C     LGRID = 0  USE OLD JPL WAVELENGTH GRID
+C     LGRID = 1  USE HIGH RESOLUTION GRID (SEE ALSO GRID.F)
+C                IF LGRID=1, IO2 and INO should be set to 2
+C     IO2 = 0 FOR ALLEN AND FREDERICK O2 SCHUMANN-RUNGE COEFFICIENTS
+C         = 1 FOR EXPONENTIAL SUM FITS (FOR LOW-O2 ATMOSPHERES)
+C         = 2 FOR USING HIGH RESOLUTION CROSS SECTION
+C     INO = 0 FOR ALLEN AND FREDERICK NO PREDISSOCIATION COEFFICIENTS
+C         = 1 FOR MODIFIED CIESLIK AND NICOLET FORMULATION
+C         = 2 USE OUT.NOPRATES FILE
+C     EPSJ = AMOUNT BY WHICH TO PERTURB THINGS FOR JACOBIAN CALCULATION
+C     PRONO  = COLUMN-INTEGRATED NO PRODUCTION RATE FROM LIGHTNING IN
+C              EARTH'S PRESENT ATMOSPHERE
+C     FRAK = 0  use Mie scattering for hydrocarbon particles
+C          = 1  use Fractal scattering for hydrocarbon particles
+C     HCDENS = 0.63 g/cm^3 (Archean hydrocarbon density - Trainer et al 2006)
+C            = 0.8 g/cm^3 (titan tholins - Trainer et al 2006)
+C 	     = 1.0 g/cm^3 (old suspicious default value)
+C     ICOUPLE = 0 to turn off coupling / 1 to turn on coupling
+C             = 0 to use old formatting (E7.2 for VDEP and FIXEDMR)
+C     MONSIZE = 0 for 0.05 um monomers for fractal particles
+C      	      = 1 for 0.01 um monomers for fractal particles
+C	      = 2 for 0.02 um monomers for fractal particles
+C	      = 3 for 0.07 um monomers for fractal particles
+C	      = 4 for 0.10 um monomers for fractal particles
+C     ZY      = solar zenith angle
+```
+
+The ```in.dist``` file contains the initial conditions for your photochemical run. If you perturb your input files too much compared to in.dist, convergence may never happen.  You may need to slowly step from one part of parameter space to another, which is annoying, but sometimes necessary.  To do this, get an in.dist that works for a starting part of parameter space. How do you know you're converging? The photochemical model should converge in less than 10000 steps (hopefully a lot less!). Perturb a quantity in the input files a little bit, then run the model to convergence. Next, copy the out.dist into in.dist. Once again, perturb the quantity some more, followed by run the model, which produces a new out.dist. Repeat this process again and again until you reach your target region of parameter space. Yep, this is tedious but it's part of doing science.
+  
 # Coupled photochemistry-climate model#
 
 ## Coupled model code structure #
