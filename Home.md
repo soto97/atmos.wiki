@@ -7,7 +7,7 @@ If you want to learn how to use Atmos, CLIMA, and/or PHOTOCHEM, here are the res
   *  **[How to Run Atmos](https://bitbucket.org/themartians/atmos/wiki/How%20to%20Run%20Atmos)**. 
   * There is also a map of the **[Atmos directory structure](https://bitbucket.org/themartians/atmos/wiki/atmos_directory_structure)**. 
   * You can check that the model is running correctly by using a pre-existing template to compare your results with some **[converged output examples](https://bitbucket.org/themartians/atmos/wiki/Converged_Output_Examples)**.
-  * Here are instructions for **[perturbing an existing template to a new state](https://bitbucket.org/themartians/atmos/wiki/pertubation_runs)**.
+  * Here are instructions for **[perturbing an existing template to a new state](https://bitbucket.org/themartians/atmos/wiki/Perturbation%20Runs)**.
 
 
 
