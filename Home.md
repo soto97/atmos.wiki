@@ -16,7 +16,7 @@ If you want to learn how to use Atmos, CLIMA, and/or PHOTOCHEM, here are the res
 
 This wiki also provides details on the [contributors](https://bitbucket.org/soto97/atmos/wiki/Contributors) and the [contribution/development history](https://bitbucket.org/soto97/atmos/wiki/Contributors_and_Development_History).
 
-This wiki started from the scattered wiki's created by [Ravi Kopparapu](https://bitbucket.org/ravikopparapu), but Alejandro Soto has since greatly expanded the content and scope.
+This wiki started from the scattered wiki's created by [Ravi Kopparapu](https://bitbucket.org/ravikopparapu), but Alejandro Soto has expanded the content and scope.
 
 ---
 
