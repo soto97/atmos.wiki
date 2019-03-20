@@ -4,17 +4,17 @@ This wiki is a one-stop-shop for instructions on running and modifying the coupl
 # Using ATMOS
 If you want to learn how to use Atmos, CLIMA, and/or PHOTOCHEM, here are the resources:
 
-  *  **[How to Run Atmos](https://bitbucket.org/themartians/atmos/wiki/How%20to%20Run%20Atmos)**. 
-  * There is also a map of the **[Atmos directory structure](https://bitbucket.org/themartians/atmos/wiki/atmos_directory_structure)**. 
-  * You can check that the model is running correctly by using a pre-existing template to compare your results with some **[converged output examples](https://bitbucket.org/themartians/atmos/wiki/Converged_Output_Examples)**.
-  * Here are instructions for **[perturbing an existing template to a new state](https://bitbucket.org/themartians/atmos/wiki/Perturbation%20Runs)**.
+  *  **[How to Run Atmos](https://bitbucket.org/soto97/atmos/wiki/How%20to%20Run%20Atmos)**. 
+  * There is also a map of the **[Atmos directory structure](https://bitbucket.org/soto97/atmos/wiki/atmos_directory_structure)**. 
+  * You can check that the model is running correctly by using a pre-existing template to compare your results with some **[converged output examples](https://bitbucket.org/soto97/atmos/wiki/Converged_Output_Examples)**.
+  * Here are instructions for **[perturbing an existing template to a new state](https://bitbucket.org/soto97/atmos/wiki/Perturbation%20Runs)**.
 
 
 
 
 # Credit where credit is due
 
-This wiki also provides details on the [contributors](https://bitbucket.org/themartians/atmos/wiki/Contributors) and the [contribution/development history](https://bitbucket.org/themartians/atmos/wiki/Contributors_and_Development_History).
+This wiki also provides details on the [contributors](https://bitbucket.org/soto97/atmos/wiki/Contributors) and the [contribution/development history](https://bitbucket.org/soto97/atmos/wiki/Contributors_and_Development_History).
 
 This wiki started from the scattered wiki's created by [Ravi Kopparapu](https://bitbucket.org/ravikopparapu), but Alejandro Soto has since greatly expanded the content and scope.
 
