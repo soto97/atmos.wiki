@@ -24,23 +24,27 @@ This wiki started from the scattered wiki's created by [Ravi Kopparapu](https://
 
 # Wiki features
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. You can clone this wiki to a local machine by typing at the command line: ``` $ git clone https://bitbucket.org/themartians/atmos.git/wiki ```
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately. Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones. You can also highlight snippets of text (we use the excellent [Pygments][] library). You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
 
-Here's an example of some Python code:
+The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately. You can clone this wiki to a local machine by typing at the command line: ``` $ git clone https://github.com/soto97/atmos.wiki.git ``` 
 
-```
-#!python
+Wiki pages are text files, with the .md extension. You can edit them locally, as well as creating new ones. This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax, in particular, the [Github Flavor Markdown](https://guides.github.com/features/mastering-markdown/). Here's a nice [cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) to help you learn Markdown.
+
+You can also highlight snippets of text. GitHub wikis use [Linguist](https://help.github.com/en/articles/creating-and-highlighting-code-blocks#syntax-highlighting) to match syntax highlighting to the relevant language used in the snippet. You can check out the source of this page to see how that's done. Here's an example of some Python code:
+
+```python
 
 def wiki_rocks(text):
     formatter = lambda t: "funky"+t
     return formatter(text)
 ```
+And here's some FORTRAN code:
+```fortran
+REAL, DIMENSION(:), INTENT(INOUT) :: pressure
+INTEGER :: loop
 
-
-
-
-
-[Pygments]: http://pygments.org/
-[lexers]: http://pygments.org/docs/lexers/
+! A comment about the do loop.
+DO i=1,loop
+    pressure(i) = 1000 !-- millibars
+ENDDO
+```
