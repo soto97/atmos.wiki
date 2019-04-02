@@ -279,7 +279,8 @@ The ```TEMPLATES``` folder contains the following files:
 
 Each one of these files need to be modified for the particular application.
 
-The ```parameters.inc``` files contains a number of parameter declarations for the photochemical code. Each line in the file has the format ```PARAMETER(variable=value, variable=value,etc.)```, and the variables included in each line are:
+### parameters.inc ###
+The `parameters.inc` files contains a number of parameter declarations for the photochemical code. Each line in the file has the format `PARAMETER(variable=value, variable=value,etc.)`, and the variables included in each line are:
 
 line 1: 4 integers.  NZ,NQ,NP,NQ1
 :  NZ is the number of atmospheric layers in the model. NQ is the number of long-lived species in the model. NQ1 is the number of long-lived species + the number of particles species computed separately (most runs have particles as long-lived so NQ=NQ1). NP the number of particle species
@@ -311,7 +312,8 @@ line 9: 3 integers. ML,ML1,ML2
 line 10: 1 integer. kin
 :        KIN is the file unit for cross sections (opened and closed each usage)
 
-The ```PLANET.dat``` file includes information about the planet being simulated, e.g., Earth or Mars, etc. The contents of this file look like (this example is for Mars):
+### PLANET.dat ###
+The `PLANET.dat` file includes information about the planet being simulated, e.g., Earth or Mars, etc. The contents of this file look like (this example is for Mars):
 ```
 373.0    = G, Gravity - Earth=980.7, Mars=373.0
 0.43     = FSCALE, Solar Flux Scaling - Earth=1.0, Mars=0.43
@@ -345,6 +347,7 @@ choices for msun (these numbers are from photgrid.f)
 1.0E5 = DELZ, Height of each atm layer - Earth=1.0E5, Mars=2.0E5 (cm)
 ```
 
+###input_photchem.dat###
 The settings for the actual photochemical calculations are set in ```input_photchem.dat```, which looks like: 
 ```
 *** Set parameters for the Mars Sholes ***
@@ -398,8 +401,22 @@ C	      = 4 for 0.10 um monomers for fractal particles
 C     ZY      = solar zenith angle
 ```
 
-The ```in.dist``` file contains the initial conditions for your photochemical run. If you perturb your input files too much compared to in.dist, convergence may never happen.  You may need to slowly step from one part of parameter space to another, which is annoying, but sometimes necessary.  To do this, get an in.dist that works for a starting part of parameter space. How do you know you're converging? The photochemical model should converge in less than 10000 steps (hopefully a lot less!). Perturb a quantity in the input files a little bit, then run the model to convergence. Next, copy the out.dist into in.dist. Once again, perturb the quantity some more, followed by run the model, which produces a new out.dist. Repeat this process again and again until you reach your target region of parameter space. Yep, this is tedious but it's part of doing science.
+### in.dist ###
+The ```in.dist``` file contains the initial conditions for your photochemical run. This file has data in a fixed format. `in.dist` mixes a number of tables of information, including mixing ratio profiles, temperature/density profiles, and particle profiles. This file also includes the verticle temperature profile. Since all of this data is combined into one file, this table is [tricky to read](https://bitbucket.org/soto97/atmos/wiki/reading_in_dist).
+
+You must provide a prescribed temperature profile for the photochemistry simulations. PHOTOCHEM does **not** solve for temperature, but instead uses the prescribed temperature profile. To get a solution for the vertical temperature, you need to run PHOTOCHEM coupled with CLIMA and you will likely need to iterate until the coupled modeling converges on a solution.  
+
+If you perturb your input files too much compared to in.dist, convergence may never happen.  You may need to slowly step from one part of parameter space to another, which is annoying, but sometimes necessary.  To do this, get an in.dist that works for a starting part of parameter space. How do you know you're converging? The photochemical model should converge in less than 10000 steps (hopefully a lot less!). Perturb a quantity in the input files a little bit, then run the model to convergence. Next, copy the out.dist into in.dist. Once again, perturb the quantity some more, followed by run the model, which produces a new out.dist. Repeat this process again and again until you reach your target region of parameter space. Yep, this is tedious but it's part of doing science.
   
+
+### species.dat ###
+`species.dat` is the input file to control the lower and the upper boundary conditions of long lived and short lived species. This file also helps determine the mixing ratio of long lived species.
+
+### reactions.tx ###
+`reactions.rx` is the file that stipulates all of the reactions in the model. There are a number of reactions.rx files for different scenarios.
+
+
+
 # Coupled photochemistry-climate model#
 
 ## Coupled model code structure #
