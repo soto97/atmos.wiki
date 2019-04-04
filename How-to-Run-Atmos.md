@@ -16,7 +16,7 @@
     + [What's in the PHOTOCHEM TEMPLATES folder?](#whats-in-the-photochem-templates-folder)
     + [parameters.inc](#parametersinc)
     + [PLANET.dat](#planetdat)
-    + [input_photochem.dat](#input-photochemdat)
+    + [input_photochem.dat](#input_photochemdat)
     + [in.dist](#indist)
     + [species.dat](#speciesdat)
     + [reactions.tx](#reactionstx)
