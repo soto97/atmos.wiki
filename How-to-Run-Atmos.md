@@ -366,7 +366,7 @@ choices for msun (these numbers are from photgrid.f)
 1.0E5 = DELZ, Height of each atm layer - Earth=1.0E5, Mars=2.0E5 (cm)
 ```
 
-### input photochem
+### input_photochem.dat
 The settings for the actual photochemical calculations are set in ```input_photchem.dat```, which looks like: 
 ```
 *** Set parameters for the Mars Sholes ***
