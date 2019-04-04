@@ -13,7 +13,7 @@
   * [PHOTOCHEM code structure](#photochem-code-structure)
   * [How to run the 'Photochem' portion of the 'Atmos'](#how-to-run-the-photochem-portion-of-the-atmos)
   * [Creating a new template for PHOTOCHEM](#creating-a-new-template-for-photochem)
-    + [What's in the PHOTOCHEM TEMPLATES folder?](#what-s-in-the-photochem-templates-folder)
+    + [What's in the PHOTOCHEM TEMPLATES folder?](#whats-in-the-photochem-templates-folder)
     + [parameters.inc](#parametersinc)
     + [PLANET.dat](#planetdat)
     + [input photochem](#input-photochem)
