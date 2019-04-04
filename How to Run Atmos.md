@@ -1,19 +1,43 @@
-[TOC]
+- [Overview of the models included in Atmos](#overview-of-the-models-included-in-atmos)
+  * [What is the Atmos code?](#what-is-the-atmos-code-)
+  * [Atmos pedigree](#atmos-pedigree)
+  * [CLIMA Pedigree](#clima-pedigree)
+  * [Top level code structure](#top-level-code-structure)
+- [CLIMA, the 1D climate model](#clima--the-1d-climate-model)
+  * [CLIMA code structure](#clima-code-structure)
+  * [How to run CLIMA: Basics](#how-to-run-clima--basics)
+  * [How to run CLIMA: Variations](#how-to-run-clima--variations)
+    + [Forward Runs](#forward-runs)
+    + [Inverse Runs](#inverse-runs)
+- [PHOTOCHEM, the 1D photochemical model](#photochem--the-1d-photochemical-model)
+  * [PHOTOCHEM code structure](#photochem-code-structure)
+  * [How to run the 'Photochem' portion of the 'Atmos'](#how-to-run-the--photochem--portion-of-the--atmos-)
+  * [Creating a new template for PHOTOCHEM](#creating-a-new-template-for-photochem)
+    + [What's in the PHOTOCHEM TEMPLATES folder?](#what-s-in-the-photochem-templates-folder-)
+    + [parameters.inc](#parametersinc)
+    + [PLANET.dat](#planetdat)
+    + [input photochem](#input-photochem)
+    + [in.dist](#indist)
+    + [species.dat](#speciesdat)
+    + [reactions.tx](#reactionstx)
+- [Coupled photochemistry-climate model](#coupled-photochemistry-climate-model)
+  * [Coupled model code structure](#coupled-model-code-structure)
+  * [How to run the coupled Clima-Photochem model](#how-to-run-the-coupled-clima-photochem-model)
+- [References](#references)
 
-# Overview of the models included in Atmos #
+# Overview of the models included in Atmos 
 
-## What is the Atmos code? ##
+## What is the Atmos code? 
 This is a coupled photochemistry-climate code. This model leverages the work by the Kasting, Zahnle, and Catling groups and represents an effort to merge the various versions and features of the codes that have been developed over the years by the groups using the code. Ashley Horan and Shawn Domagal-Goldman, using the past work of Antigona Segura as a guide, coupled the modern versions of photochem and clima together.
 
 The model development was supported by NASA Astrobiology Institute's  Virtual Planetary Laboratory lead team, supported by NASA under cooperative agreement NNH05ZDA001C.
 
-## Atmos pedigree ##
+## Atmos pedigree 
 
-### CLIMA Pedigree ###
+## CLIMA Pedigree 
 This program is a modified version of the climate model SURFTEM made by James Kasting. The program has been modified by Michael Mischna (mm), Alex Pavlov (AP), Kara Krelove (KK), Hilary Justh (HJ), Ravi Kopparapu (RK), Ramses Ramirez(RR), and Antigona Segura (AS). Some changes are identified with the initials of the author.
 
-
-## Top level code structure ##
+## Top level code structure 
 The top level structure of the code looks like:
 ```
 .
@@ -51,11 +75,10 @@ The top level structure of the code looks like:
 ```
 The `CLIMA` folder contains the 1-dimensional (1D) climate model while the `PHOTOCHEM` folder contains the 1D photochemistry model. The make files for both models, however, are at the top level of the Atmos code.
 
+# CLIMA, the 1D climate model 
 
 
-
-# CLIMA, the 1D climate model #
-## CLIMA code structure ##
+## CLIMA code structure 
 The top level structure of the climate model, CLIMA, looks like:
 ```
 CLIMA
@@ -143,9 +166,7 @@ PARAMETERS:
                 0. = Non convective layer
 ```
 
-
-
-## How to run CLIMA: Basics ##
+## How to run CLIMA: Basics 
 
 Before you start compiling and running the code, make sure your input files make sense to the problem you are addressing. The input files that are needed for the climate code part of the 'Atmos' are: 
 
@@ -178,24 +199,21 @@ After compiliation, time to run the code:
 ```
 ./Clima.run
 ```
-
 To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/soto97/atmos/wiki/Converged_Output_Examples)
 
 If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ```ClimaMain.f```, and is located in the main atmos folder. 
 
+## How to run CLIMA: Variations 
 
-## How to run CLIMA: Variations ##
-
-### Forward Runs ###
+### Forward Runs 
 Running the Climate code for several steps (sometimes 100s or 1000s) is called "Forward run". This is where we run the code for convergence, determining the surface temperature self-consistently from the fluxes. 
 
-### Inverse Runs ###
+### Inverse Runs 
 There is another way to run the code, called "inverse" calculations. This inverse calculation skips the temperature calculation within the code, and the user specifies the surface temperature, rather than let the code calculate self-consistently, and obtains the corresponding fluxes. The code is not run for any 'convergence' here, and this method is very quick. All the habitable zone calculations that have been published with this model have used this inverse calculation method. There are advantages and disadvantages, and how much error we are ok to tolerate with inverse calculations. 
 
+# PHOTOCHEM, the 1D photochemical model 
 
-# PHOTOCHEM, the 1D photochemical model #
-
-## PHOTOCHEM code structure #
+## PHOTOCHEM code structure 
 The top level structure of the photochemical model, PHOTOCHEM, looks like:
 ```
 PHOTOCHEM
@@ -211,7 +229,7 @@ PHOTOCHEM
 `-- convdist.f
 ```
 
-## How to run the 'Photochem' portion of the 'Atmos'##
+## How to run the 'Photochem' portion of the 'Atmos'
 
 Similar to running the Climate code, Photochem also needs to be compiled before doing runs but this has been conveniently accounted for in a mini script called 'RunModels.sh'. Photochem model allows the user to run a variety templates that incorporate input files for various atmospheric cases that are then used in order to run Photochem. Users can choose to run one of the following atmospheric cases:
 
@@ -262,9 +280,9 @@ These commands are for regular compiles and clean compiles respectively. To run 
 
 This is the executable for the main PHOTOCHEM source code which is entitled ```PhotoMain.f```.  This can also be found in the main atmos directory along with ```ClimaMain.f```. 
 
-## Creating a new template for PHOTOCHEM ##
+## Creating a new template for PHOTOCHEM 
 
-### What's in the PHOTOCHEM TEMPLATES folder? ##
+### What's in the PHOTOCHEM TEMPLATES folder? 
 The ```TEMPLATES``` folder contains the following files:
 
 ```
@@ -279,7 +297,7 @@ The ```TEMPLATES``` folder contains the following files:
 
 Each one of these files need to be modified for the particular application.
 
-### parameters.inc ###
+### parameters.inc 
 The `parameters.inc` files contains a number of parameter declarations for the photochemical code. Each line in the file has the format `PARAMETER(variable=value, variable=value,etc.)`, and the variables included in each line are:
 
 line 1: 4 integers.  NZ,NQ,NP,NQ1
@@ -312,8 +330,9 @@ line 9: 3 integers. ML,ML1,ML2
 line 10: 1 integer. kin
 :        KIN is the file unit for cross sections (opened and closed each usage)
 
-### PLANET.dat ###
+### PLANET.dat 
 The `PLANET.dat` file includes information about the planet being simulated, e.g., Earth or Mars, etc. The contents of this file look like (this example is for Mars):
+
 ```
 373.0    = G, Gravity - Earth=980.7, Mars=373.0
 0.43     = FSCALE, Solar Flux Scaling - Earth=1.0, Mars=0.43
@@ -347,7 +366,7 @@ choices for msun (these numbers are from photgrid.f)
 1.0E5 = DELZ, Height of each atm layer - Earth=1.0E5, Mars=2.0E5 (cm)
 ```
 
-###input_photchem.dat###
+### input photochem
 The settings for the actual photochemical calculations are set in ```input_photchem.dat```, which looks like: 
 ```
 *** Set parameters for the Mars Sholes ***
@@ -401,7 +420,7 @@ C	      = 4 for 0.10 um monomers for fractal particles
 C     ZY      = solar zenith angle
 ```
 
-### in.dist ###
+### in.dist 
 The ```in.dist``` file contains the initial conditions for your photochemical run. This file has data in a fixed format. `in.dist` mixes a number of tables of information, including mixing ratio profiles, temperature/density profiles, and particle profiles. This file also includes the verticle temperature profile. Since all of this data is combined into one file, this table is [tricky to read](https://bitbucket.org/soto97/atmos/wiki/reading_in_dist).
 
 You must provide a prescribed temperature profile for the photochemistry simulations. PHOTOCHEM does **not** solve for temperature, but instead uses the prescribed temperature profile. To get a solution for the vertical temperature, you need to run PHOTOCHEM coupled with CLIMA and you will likely need to iterate until the coupled modeling converges on a solution.  
@@ -409,19 +428,19 @@ You must provide a prescribed temperature profile for the photochemistry simulat
 If you perturb your input files too much compared to in.dist, convergence may never happen.  You may need to slowly step from one part of parameter space to another, which is annoying, but sometimes necessary.  To do this, get an in.dist that works for a starting part of parameter space. How do you know you're converging? The photochemical model should converge in less than 10000 steps (hopefully a lot less!). Perturb a quantity in the input files a little bit, then run the model to convergence. Next, copy the out.dist into in.dist. Once again, perturb the quantity some more, followed by run the model, which produces a new out.dist. Repeat this process again and again until you reach your target region of parameter space. Yep, this is tedious but it's part of doing science.
   
 
-### species.dat ###
+### species.dat 
 `species.dat` is the input file to control the lower and the upper boundary conditions of long lived and short lived species. This file also helps determine the mixing ratio of long lived species.
 
-### reactions.tx ###
+### reactions.tx 
 `reactions.rx` is the file that stipulates all of the reactions in the model. There are a number of reactions.rx files for different scenarios.
 
 
 
-# Coupled photochemistry-climate model#
+# Coupled photochemistry-climate model
 
-## Coupled model code structure #
+## Coupled model code structure 
 
-## How to run the coupled Clima-Photochem model #
+## How to run the coupled Clima-Photochem model 
 
 Manual Coupling Instructions for Atmos:
 
@@ -449,6 +468,6 @@ When do you stop? Up to whatever convergence criteria you are happy with.
 Automatic Coupling Instructions for Atmos:
 
 
-# References #
+# References 
 Mlawer et. al (JGR, Vol.102 (D14), 16663-16682, 1997)
 Pavlov et al. J. Geophys. Res. 105: 11,981-11,990, 2000
