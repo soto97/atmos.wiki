@@ -241,19 +241,14 @@ Similar to running the Climate code, Photochem also needs to be compiled before 
 * Titan (Uses up to date data from the Cassini Huygens mission) 
 * Wasp12b (for Hot Jupiter case studies)
 
-So, in order to use the RunModels.sh script, in the command line, use the command: 
+In order to use the RunModels.sh script, in the command line, use the command: 
 ```
 	./RunModels.sh
 ```
+Make sure to set the correct permissions for the `RunModels.sh` script (i.e., run the command `Chmod u+x RunModels.sh`). When you use the `RunModels.sh` script, you can choose to compile the PHOTOCHEM code. You will need to do this the first time or after making changes to the code, but afterwards you should not need to compile it again. 
 
-When running RunModels.sh for the first time it may need to be compiled as well (separately from compiling photochem) Use this command if necessary, to compile RunModels.sh:
-```
-	Chmod u+x RunModels.sh
-```
+When you run the `RunModels.sh` script, first, you will be asked to type in the name of the template you wish to use. You may choose from the list of templates shown. Next, you will be asked if you want to compile Photochem, (if you do, it will do a clean make). Answer with y or n. The final Photochem question will be "Do you want to run Photochem?", again, answer with y or n. 
 
-Once RunModels.sh is compiled once, you should not need to compile it again. If the following RunModels.sh questions do not appear in the command window upon running the script, then it needs to be compiled.
-
-First, you will be asked to type in the name of the template you wish to use. You may choose from the list of templates above. Next, you will be asked if you want to compile Photochem, (if you do, it will do a clean make) answer with y or n. The final Photochem question will be "Do you want to run Photochem?", again, answer with y or n. 
 Upon answering yes, Photochem will then run until it has reached a converged solution using the template that you specified. Different templates may take different amounts of time to converge but the default maximum for Photochem is 10,000 steps. This means that if the model does not come to a converged solution in 10,000 steps, the model will quit. To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/soto97/atmos/wiki/Converged_Output_Examples) 
 
 To summarize, use the following steps to Run Photochem with RunModels.sh:
