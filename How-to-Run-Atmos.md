@@ -416,7 +416,7 @@ C     ZY      = solar zenith angle
 ```
 
 ### in.dist 
-The ```in.dist``` file contains the initial conditions for your photochemical run. This file has data in a fixed format. `in.dist` mixes a number of tables of information, including mixing ratio profiles, temperature/density profiles, and particle profiles. This file also includes the verticle temperature profile. Since all of this data is combined into one file, this table is [tricky to read](https://bitbucket.org/soto97/atmos/wiki/reading_in_dist).
+The ```in.dist``` file contains the initial conditions for your photochemical run. This file has data in a fixed format. `in.dist` mixes a number of tables of information, including mixing ratio profiles, temperature/density profiles, and particle profiles. This file also includes the verticle temperature profile. Since all of this data is combined into one file, this table is [tricky to read](reading_in_dist).
 
 You must provide a prescribed temperature profile for the photochemistry simulations. PHOTOCHEM does **not** solve for temperature, but instead uses the prescribed temperature profile. To get a solution for the vertical temperature, you need to run PHOTOCHEM coupled with CLIMA and you will likely need to iterate until the coupled modeling converges on a solution.  
 
