@@ -199,7 +199,7 @@ After compiliation, time to run the code:
 ```
 ./Clima.run
 ```
-To understand the output, refer to: [What Does The Converged Output Looks Like?](https://bitbucket.org/soto97/atmos/wiki/Converged_Output_Examples)
+To understand the output, refer to: [What Does The Converged Output Looks Like?](Converged_Output_Examples)
 
 If for any reason the code is not compiling or running properly for your planetary case, you can check the main Climate code to address the issue. The main Climate code is called ```ClimaMain.f```, and is located in the main atmos folder. 
 
